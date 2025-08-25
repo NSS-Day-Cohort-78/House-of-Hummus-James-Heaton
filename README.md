@@ -56,10 +56,13 @@ sequenceDiagram
 > 🧨 Before you click the "Assessment Complete" button on the Learning Platform, add your answers below for each question and make a commit. It is your option to request a face-to-face meeting with a coach for a vocabulary review.
 
 1. Should transient state be represented in a database diagram? Why, or why not?
-   > Your answer here
+   > Transient state doesn't need to be represented in an ERD because the purpose of transient state is to temporarily hold data until we are ready to save it to our database. There will be a table in the ERD (that has all of the foreign keys from our entrees, veggies, and sides tables) that represents a submitted order.
+   
 2. In the **FoodTruck** module, you are **await**ing the invocataion of all of the component functions _(e.g. sales, veggie options, etc.)_. Why must you use the `await` keyword there? Explain what happens if you remove it.
-   > Your answer here
+   > Because the functions that we are invoking are async functions which will each return a Promise. We need to wait for those Promises to be resolved before the data can be displayed. If you remove `await` then the function will return an [object Promise]
+
 3. When the user is making choices by selecting radio buttons, explain how that data is retained so that the **Purchase Combo** button works correctly.
-   > Your answer here
+   > In the TransientState module, there are setter functions which update the values within our transient state according to what the user has selected. This works because in each of menu option modules (Entrees.js, Vegetables.js, & SidesDishes.js) there is an event listener which listens for a value to be selected. When a value is selected, an event handler function within that same module invokes the corresponding setter function and the transient state is changed to reflect the user's selection.
+
 4. You used the `map()` array method in the self assessment _(at least, you should have since it is a learning objective)_. Explain why that function is helpful as a replacement for a `for..of` loop.
-   > Your answer here
+   > To be honest, I don't know. A for..of loop seemed easier and more concise, and using map() with an async function made things a bit more complicated. I'm sure map() is better in some cases (maybe even this one), but I don't know why.
